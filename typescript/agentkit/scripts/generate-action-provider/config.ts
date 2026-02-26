@@ -49,6 +49,9 @@ export async function prepareProviderConfig(args: CliArgs): Promise<ProviderConf
       case "svm":
         config.walletProvider = "SvmWalletProvider";
         break;
+      case "stellar":
+        config.walletProvider = "StellarWalletProvider";
+        break;
     }
   }
 
@@ -69,6 +72,8 @@ export async function prepareProviderConfig(args: CliArgs): Promise<ProviderConf
       config.walletProvider = "EvmWalletProvider";
     } else if (config.protocolFamily === "svm") {
       config.walletProvider = "SvmWalletProvider";
+    } else if (config.protocolFamily === "stellar") {
+      config.walletProvider = "StellarWalletProvider";
     } else if (config.protocolFamily !== "all") {
       config.walletProvider = "WalletProvider";
     }

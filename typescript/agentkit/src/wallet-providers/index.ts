@@ -7,6 +7,8 @@ export * from "./cdpSmartWalletProvider";
 export * from "./cdpSolanaWalletProvider";
 export * from "./svmWalletProvider";
 export * from "./solanaKeypairWalletProvider";
+export * from "./stellarWalletProvider";
+export * from "./stellarKeypairWalletProvider";
 export * from "./privyWalletProvider";
 export * from "./privyEvmWalletProvider";
 export * from "./privySvmWalletProvider";

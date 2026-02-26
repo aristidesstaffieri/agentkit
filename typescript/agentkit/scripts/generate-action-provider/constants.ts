@@ -1,4 +1,5 @@
 import { CHAIN_ID_TO_NETWORK_ID } from "../../src/network/network";
+import { STELLAR_NETWORK_DISPLAY_BY_NETWORK_ID } from "../../src/network/stellar";
 import { SOLANA_CLUSTER_ID_BY_NETWORK_ID } from "../../src/network/svm";
 import { networkIdToDisplayName } from "./utils";
 
@@ -36,6 +37,11 @@ export const PROTOCOL_FAMILIES = [
     title: "Solana Networks",
     value: "svm",
     description: "Solana Virtual Machine networks",
+  },
+  {
+    title: "Stellar Networks",
+    value: "stellar",
+    description: "Stellar blockchain networks",
   },
 ] as const;
 
@@ -75,6 +81,20 @@ export const NETWORKS_BY_PROTOCOL = {
         title: networkIdToDisplayName(networkId),
         value: networkId,
         description: `Cluster: ${clusterId}`,
+      }))
+      .sort((a, b) => a.title.localeCompare(b.title)),
+  ],
+  stellar: [
+    {
+      title: "All Stellar Networks",
+      value: "all",
+      description: "Support all Stellar networks",
+    },
+    ...Object.entries(STELLAR_NETWORK_DISPLAY_BY_NETWORK_ID)
+      .map(([networkId, displayName]) => ({
+        title: networkIdToDisplayName(networkId),
+        value: networkId,
+        description: `Network: ${displayName}`,
       }))
       .sort((a, b) => a.title.localeCompare(b.title)),
   ],
@@ -151,12 +171,29 @@ const SVM_WALLET_PROVIDERS = [
 ] as const;
 
 /**
+ * Stellar wallet provider configuration
+ */
+const STELLAR_WALLET_PROVIDERS = [
+  {
+    title: "StellarWalletProvider",
+    value: "StellarWalletProvider",
+    description: "For Stellar networks",
+  },
+  {
+    title: "StellarKeypairWalletProvider",
+    value: "StellarKeypairWalletProvider",
+    description: "Local keypair wallet provider for Stellar networks",
+  },
+] as const;
+
+/**
  * Available wallet providers organized by protocol
  */
 export const WALLET_PROVIDERS_BY_PROTOCOL = {
   ...BASE_WALLET_PROVIDERS,
   evm: EVM_WALLET_PROVIDERS,
   svm: SVM_WALLET_PROVIDERS,
+  stellar: STELLAR_WALLET_PROVIDERS,
 } as const;
 
 /**

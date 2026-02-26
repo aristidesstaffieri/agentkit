@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "agentkit": {
+      "command": "node",
+      "args": ["{absolutePath}/build/index.js"],
+      "env": {
+        "STELLAR_SECRET_KEY": "",
+        "STELLAR_HORIZON_URL": "",
+        "NETWORK_ID": "stellar-testnet",
+        "CDP_API_KEY_ID": "",
+        "CDP_API_KEY_SECRET": ""
+      }
+    }
+  }
+}

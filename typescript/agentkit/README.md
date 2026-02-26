@@ -64,6 +64,10 @@ AgentKit is a framework for easily enabling AI agents to take actions onchain. I
       - [Connection Configuration](#connection-configuration)
       - [Authorization Keys](#authorization-keys-1)
       - [Exporting Privy Wallet information](#exporting-privy-wallet-information-1)
+  - [Stellar Wallet Providers](#stellar-wallet-providers)
+    - [StellarKeypairWalletProvider](#stellarkeypairwalletprovider)
+      - [Stellar Network Configuration](#stellar-network-configuration)
+      - [Horizon URL Configuration](#horizon-url-configuration)
   - [Contributing](#contributing)
 
 ## Getting Started
@@ -457,6 +461,23 @@ const agent = createReactAgent({
 <tr>
     <td width="200"><code>fetch_price_feed_id</code></td>
     <td width="768">Retrieves the unique price feed identifier for a given asset symbol.</td>
+</tr>
+</table>
+</details>
+<details>
+<summary><strong>Stellar Asset</strong></summary>
+<table width="100%">
+<tr>
+    <td width="200"><code>get_balance</code></td>
+    <td width="768">Gets the balance of a Stellar asset for an address, identified by asset code and issuer.</td>
+</tr>
+<tr>
+    <td width="200"><code>transfer</code></td>
+    <td width="768">Transfers a Stellar asset to another address, with amount specified in token units.</td>
+</tr>
+<tr>
+    <td width="200"><code>change_trust</code></td>
+    <td width="768">Adds, modifies, or removes a trust line for a Stellar asset.</td>
 </tr>
 </table>
 </details>
@@ -1512,6 +1533,50 @@ const walletData = await walletProvider.exportWallet();
   authorizationKey: string | undefined;
   networkId: string | undefined;
 }
+```
+
+## Stellar Wallet Providers
+
+Wallet providers give an agent access to a wallet. AgentKit currently supports the following wallet providers:
+
+Stellar:
+
+- [StellarKeypairWalletProvider](https://github.com/coinbase/agentkit/blob/main/typescript/agentkit/src/wallet-providers/stellarKeypairWalletProvider.ts)
+
+### StellarKeypairWalletProvider
+
+The `StellarKeypairWalletProvider` is a wallet provider that uses the [`@stellar/stellar-sdk`](https://github.com/stellar/js-stellar-sdk) to interact with the Stellar network via a local keypair.
+
+#### Stellar Network Configuration
+
+The `StellarKeypairWalletProvider` can be configured to use a specific network by passing the `networkId` parameter to the `fromNetwork` method. Valid values are `stellar-mainnet` and `stellar-testnet`.
+
+The default Horizon server URLs for each network are as follows:
+
+- `stellar-mainnet`: `https://horizon.stellar.org`
+- `stellar-testnet`: `https://horizon-testnet.stellar.org`
+
+```typescript
+import { STELLAR_NETWORK_ID, StellarKeypairWalletProvider } from "@coinbase/agentkit";
+
+// Configure Stellar Keypair Wallet Provider
+const secretKey = process.env.STELLAR_SECRET_KEY;
+const network = process.env.NETWORK_ID as STELLAR_NETWORK_ID;
+const walletProvider = StellarKeypairWalletProvider.fromNetwork(network, secretKey);
+```
+
+#### Horizon URL Configuration
+
+The `StellarKeypairWalletProvider` can be configured to use a custom Horizon server URL by passing the `horizonUrl` parameter to the `fromNetwork` method. The `horizonUrl` will override the default Horizon URL for the selected network.
+
+```typescript
+import { STELLAR_NETWORK_ID, StellarKeypairWalletProvider } from "@coinbase/agentkit";
+
+// Configure Stellar Keypair Wallet Provider with custom Horizon URL
+const secretKey = process.env.STELLAR_SECRET_KEY;
+const network = process.env.NETWORK_ID as STELLAR_NETWORK_ID;
+const horizonUrl = process.env.STELLAR_HORIZON_URL;
+const walletProvider = StellarKeypairWalletProvider.fromNetwork(network, secretKey, horizonUrl);
 ```
 
 ## Contributing

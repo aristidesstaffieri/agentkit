@@ -23,7 +23,11 @@ export const SVM_NETWORKS = ["solana-mainnet", "solana-devnet", "solana-testnet"
 
 export type SVMNetwork = (typeof SVM_NETWORKS)[number];
 
-export type Network = EVMNetwork | SVMNetwork;
+export const STELLAR_NETWORKS = ["stellar-mainnet", "stellar-testnet"] as const;
+
+export type StellarNetwork = (typeof STELLAR_NETWORKS)[number];
+
+export type Network = EVMNetwork | SVMNetwork | StellarNetwork;
 
 const CDP_SUPPORTED_EVM_WALLET_PROVIDERS = [
   "CDPSmartWallet",
@@ -33,11 +37,13 @@ const CDP_SUPPORTED_EVM_WALLET_PROVIDERS = [
 ] as const;
 const SVM_WALLET_PROVIDERS = ["CDPSolanaWallet", "SolanaKeypair", "Privy"] as const;
 export const NON_CDP_SUPPORTED_EVM_WALLET_PROVIDERS = ["Viem", "Privy"] as const;
+const STELLAR_WALLET_PROVIDERS = ["StellarKeypair"] as const;
 
 export type WalletProviderChoice =
   | (typeof CDP_SUPPORTED_EVM_WALLET_PROVIDERS)[number]
   | (typeof SVM_WALLET_PROVIDERS)[number]
-  | (typeof NON_CDP_SUPPORTED_EVM_WALLET_PROVIDERS)[number];
+  | (typeof NON_CDP_SUPPORTED_EVM_WALLET_PROVIDERS)[number]
+  | (typeof STELLAR_WALLET_PROVIDERS)[number];
 
 export const NetworkToWalletProviders: Record<Network, readonly WalletProviderChoice[]> = {
   "arbitrum-mainnet": CDP_SUPPORTED_EVM_WALLET_PROVIDERS,
@@ -53,20 +59,23 @@ export const NetworkToWalletProviders: Record<Network, readonly WalletProviderCh
   "solana-mainnet": SVM_WALLET_PROVIDERS,
   "solana-devnet": SVM_WALLET_PROVIDERS,
   "solana-testnet": SVM_WALLET_PROVIDERS,
+  "stellar-mainnet": STELLAR_WALLET_PROVIDERS,
+  "stellar-testnet": STELLAR_WALLET_PROVIDERS,
 };
 
-export const Networks: Network[] = [...EVM_NETWORKS, ...SVM_NETWORKS];
+export const Networks: Network[] = [...EVM_NETWORKS, ...SVM_NETWORKS, ...STELLAR_NETWORKS];
 
 export const WalletProviderChoices: WalletProviderChoice[] = [
   ...new Set([
     ...CDP_SUPPORTED_EVM_WALLET_PROVIDERS,
     ...NON_CDP_SUPPORTED_EVM_WALLET_PROVIDERS,
     ...SVM_WALLET_PROVIDERS,
+    ...STELLAR_WALLET_PROVIDERS,
   ]),
 ];
 
 export const AgentkitRouteConfigurations: Record<
-  "EVM" | "CUSTOM_EVM" | "SVM",
+  "EVM" | "CUSTOM_EVM" | "SVM" | "STELLAR",
   Partial<Record<WalletProviderChoice, AgentkitRouteConfiguration>>
 > = {
   EVM: {
@@ -170,6 +179,16 @@ export const AgentkitRouteConfigurations: Record<
       prepareAgentkitRoute: "svm/privy/prepare-agentkit.ts",
     },
   },
+  STELLAR: {
+    StellarKeypair: {
+      env: {
+        topComments: ["Export secret key from your Stellar wallet"],
+        required: ["STELLAR_SECRET_KEY"],
+        optional: ["STELLAR_HORIZON_URL", "CDP_API_KEY_ID", "CDP_API_KEY_SECRET"],
+      },
+      prepareAgentkitRoute: "stellar/stellarKeypair/prepare-agentkit.ts",
+    },
+  },
 };
 
 export const Frameworks = ["Langchain", "Vercel AI SDK", "Model Context Protocol"] as const;
@@ -205,7 +224,7 @@ export const NextTemplateRouteConfigurations: Partial<
 };
 
 export const MCPRouteConfigurations: Record<
-  "EVM" | "CUSTOM_EVM" | "SVM",
+  "EVM" | "CUSTOM_EVM" | "SVM" | "STELLAR",
   Partial<Record<WalletProviderChoice, MCPRouteConfiguration>>
 > = {
   EVM: {
@@ -246,10 +265,16 @@ export const MCPRouteConfigurations: Record<
       configRoute: "svm/privy/claude_desktop_config.json",
     },
   },
+  STELLAR: {
+    StellarKeypair: {
+      getAgentkitRoute: "stellar/stellar-keypair/getAgentKit.ts",
+      configRoute: "stellar/stellar-keypair/claude_desktop_config.json",
+    },
+  },
 };
 
 export const PrepareAgentkitRouteConfigurations: Record<
-  "EVM" | "CUSTOM_EVM" | "SVM",
+  "EVM" | "CUSTOM_EVM" | "SVM" | "STELLAR",
   Partial<Record<WalletProviderChoice, PrepareAgentkitRouteConfiguration>>
 > = {
   EVM: {
@@ -280,6 +305,11 @@ export const PrepareAgentkitRouteConfigurations: Record<
     },
     Privy: {
       route: "svm/privy/prepareAgentkit.ts",
+    },
+  },
+  STELLAR: {
+    StellarKeypair: {
+      route: "stellar/stellarKeypair/prepareAgentkit.ts",
     },
   },
 };

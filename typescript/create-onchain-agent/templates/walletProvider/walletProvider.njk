@@ -9,6 +9,11 @@ import {
   ContractFunctionArgs,
   Hex,
 } from "viem";
+{% elif protocolFamily === "STELLAR" %}
+import {
+  Horizon,
+  Transaction,
+} from "@stellar/stellar-sdk";
 {% else %}
 import {
   Connection,
@@ -104,6 +109,76 @@ export class {{ className }} extends {{ baseClass }} {
     functionName extends ContractFunctionName<abi, "pure" | "view">,
     const args extends ContractFunctionArgs<abi, "pure" | "view", functionName>,
   >(params: ReadContractParameters<abi, functionName, args>): Promise<ReadContractReturnType<abi, functionName, args>> {
+    throw new Error("Method not implemented.");
+  }
+{% elif protocolFamily === "STELLAR" %}
+  /**
+   * Get the address of the wallet.
+   */
+  getAddress(): string {
+    throw new Error("Method not implemented.");
+  }
+
+  /**
+   * Get the current network.
+   */
+  getNetwork(): Network {
+    throw new Error("Method not implemented.");
+  }
+
+  /**
+   * Get the name of the wallet provider.
+   */
+  getName(): string {
+    return "{{ name }}";
+  }
+
+  /**
+   * Get the balance of the native asset.
+   */
+  async getBalance(): Promise<bigint> {
+    throw new Error("Method not implemented.");
+  }
+
+  /**
+   * Transfer the native asset.
+   */
+  async nativeTransfer(to: string, value: string): Promise<string> {
+    throw new Error("Method not implemented.");
+  }
+
+  /**
+   * Get the Horizon server instance.
+   */
+  getServer(): Horizon.Server {
+    throw new Error("Method not implemented.");
+  }
+
+  /**
+   * Get the network passphrase.
+   */
+  getNetworkPassphrase(): string {
+    throw new Error("Method not implemented.");
+  }
+
+  /**
+   * Sign a transaction.
+   */
+  signTransaction(transaction: Transaction): Transaction {
+    throw new Error("Method not implemented.");
+  }
+
+  /**
+   * Submit a transaction to the network.
+   */
+  async submitTransaction(transaction: Transaction): Promise<Horizon.HorizonApi.SubmitTransactionResponse> {
+    throw new Error("Method not implemented.");
+  }
+
+  /**
+   * Sign and submit a transaction to the network.
+   */
+  async signAndSubmitTransaction(transaction: Transaction): Promise<Horizon.HorizonApi.SubmitTransactionResponse> {
     throw new Error("Method not implemented.");
   }
 {% else %}

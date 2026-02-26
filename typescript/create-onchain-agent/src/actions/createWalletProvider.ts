@@ -33,6 +33,7 @@ export async function createWalletProvider() {
       choices: [
         { title: "EVM", value: "EVM" },
         { title: "SVM", value: "SVM" },
+        { title: "Stellar", value: "STELLAR" },
       ],
     },
   ]);
@@ -41,7 +42,12 @@ export async function createWalletProvider() {
   const fileName = `${toCamelCase(answers.name)}WalletProvider`;
   const snakeName = toSnakeCase(answers.name);
 
-  const baseClass = answers.protocolFamily === "EVM" ? "EvmWalletProvider" : "SvmWalletProvider";
+  const baseClass =
+    answers.protocolFamily === "EVM"
+      ? "EvmWalletProvider"
+      : answers.protocolFamily === "SVM"
+        ? "SvmWalletProvider"
+        : "StellarWalletProvider";
 
   const generatedCode = nunjucks.render("walletProvider/walletProvider.njk", {
     name: snakeName,

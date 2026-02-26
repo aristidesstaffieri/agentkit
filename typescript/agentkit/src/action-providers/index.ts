@@ -22,6 +22,7 @@ export * from "./moonwell";
 export * from "./morpho";
 export * from "./opensea";
 export * from "./spl";
+export * from "./stellar-asset";
 export * from "./superfluid";
 export * from "./sushi";
 export * from "./truemarkets";

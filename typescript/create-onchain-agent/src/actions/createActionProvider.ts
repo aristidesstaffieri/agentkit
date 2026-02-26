@@ -38,6 +38,7 @@ export async function createActionProvider() {
         { title: "WalletProvider (Any network)", value: "WalletProvider" },
         { title: "EvmWalletProvider (EVM networks)", value: "EvmWalletProvider" },
         { title: "SvmWalletProvider (Solana networks)", value: "SvmWalletProvider" },
+        { title: "StellarWalletProvider (Stellar networks)", value: "StellarWalletProvider" },
       ],
     },
   ]);

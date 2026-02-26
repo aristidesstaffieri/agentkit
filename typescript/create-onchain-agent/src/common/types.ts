@@ -19,7 +19,7 @@ export type PrepareAgentkitRouteConfiguration = {
 };
 
 export type NetworkSelection = {
-  networkFamily: "EVM" | "SVM";
+  networkFamily: "EVM" | "SVM" | "STELLAR";
   networkType: "mainnet" | "testnet" | "custom";
   network?: Network;
   chainId?: string;
@@ -29,6 +29,7 @@ export type NetworkSelection = {
 export type {
   EVMNetwork,
   SVMNetwork,
+  StellarNetwork,
   Network,
   WalletProviderChoice,
   Framework,

@@ -8,6 +8,7 @@ import {
   Frameworks,
   FrameworkToTemplates,
   NetworkToWalletProviders,
+  STELLAR_NETWORKS,
   SVM_NETWORKS,
 } from "../common/constants.js";
 import { copyTemplate } from "../common/fileSystem.js";
@@ -111,6 +112,7 @@ export async function initProject() {
           choices: [
             { title: "Ethereum Virtual Machine (EVM)", value: "EVM" },
             { title: "Solana Virtual Machine (SVM)", value: "SVM" },
+            { title: "Stellar", value: "STELLAR" },
           ],
         },
         {
@@ -125,8 +127,8 @@ export async function initProject() {
         },
         {
           type: (prev, { networkFamily, networkType }) => {
-            // For SVM, always show network selection
-            if (networkFamily === "SVM") return "select";
+            // For SVM and Stellar, always show network selection
+            if (networkFamily === "SVM" || networkFamily === "STELLAR") return "select";
             // For EVM, show network selection only if not custom
             return networkType === "custom" ? null : "select";
           },
@@ -136,6 +138,12 @@ export async function initProject() {
             if (networkFamily === "SVM") {
               // Show all Solana networks
               return SVM_NETWORKS.map(network => ({
+                title: network,
+                value: network as Network,
+              }));
+            } else if (networkFamily === "STELLAR") {
+              // Show all Stellar networks
+              return STELLAR_NETWORKS.map(network => ({
                 title: network,
                 value: network as Network,
               }));
@@ -204,6 +212,7 @@ export async function initProject() {
               Viem: "Client-side Ethereum wallet.",
               Privy: "Authentication and wallet infrastructure.",
               SolanaKeypair: "Client-side Solana wallet.",
+              StellarKeypair: "Client-side Stellar wallet using a keypair.",
             };
 
             const providerDescriptions = getWalletProviders(network as Network)

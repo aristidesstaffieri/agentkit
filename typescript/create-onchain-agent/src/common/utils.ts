@@ -1,10 +1,18 @@
 import fs from "fs/promises";
 import path from "path";
-import { EVMNetwork, Framework, Network, SVMNetwork, WalletProviderChoice } from "./types.js";
+import {
+  EVMNetwork,
+  Framework,
+  Network,
+  StellarNetwork,
+  SVMNetwork,
+  WalletProviderChoice,
+} from "./types.js";
 import {
   EVM_NETWORKS,
   NetworkToWalletProviders,
   NON_CDP_SUPPORTED_EVM_WALLET_PROVIDERS,
+  STELLAR_NETWORKS,
   SVM_NETWORKS,
   AgentkitRouteConfigurations,
   NextTemplateRouteConfigurations,
@@ -45,20 +53,23 @@ export const NETWORK_ID_TO_CHAIN_ID: Record<string, string> = Object.entries(
 /**
  * Determines the network family based on the provided network.
  *
- * @param {EVMNetwork | SVMNetwork} network - The network to check.
+ * @param {EVMNetwork | SVMNetwork | StellarNetwork} network - The network to check.
  * @param {string} chainId - The chain ID to check.
- * @returns {"EVM" | "SVM" | undefined} The network family, or `undefined` if not recognized.
+ * @returns {"EVM" | "SVM" | "STELLAR" | "CUSTOM_EVM" | null} The network family, or `null` if not recognized.
  */
 export function getNetworkType(
-  network?: EVMNetwork | SVMNetwork,
+  network?: EVMNetwork | SVMNetwork | StellarNetwork,
   chainId?: string,
-): "EVM" | "SVM" | "CUSTOM_EVM" | null {
+): "EVM" | "SVM" | "STELLAR" | "CUSTOM_EVM" | null {
   if (network) {
     if (EVM_NETWORKS.includes(network as EVMNetwork)) {
       return "EVM";
     }
     if (SVM_NETWORKS.includes(network as SVMNetwork)) {
       return "SVM";
+    }
+    if (STELLAR_NETWORKS.includes(network as StellarNetwork)) {
+      return "STELLAR";
     }
   }
 
