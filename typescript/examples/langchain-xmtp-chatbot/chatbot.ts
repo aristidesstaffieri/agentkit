@@ -16,7 +16,7 @@ import { getLangChainTools } from "@coinbase/agentkit-langchain";
 import { HumanMessage } from "@langchain/core/messages";
 import { MemorySaver } from "@langchain/langgraph";
 import { createReactAgent } from "@langchain/langgraph/prebuilt";
-import { ChatOpenAI } from "@langchain/openai";
+import { ChatAnthropic } from "@langchain/anthropic";
 import { Agent as XMTPAgent, type MessageContext, type AgentMiddleware } from "@xmtp/agent-sdk";
 import {
   TransactionReferenceCodec,
@@ -121,8 +121,8 @@ async function initializeAgent(userId: string): Promise<{ agent: Agent; config: 
       return { agent: agentStore[userId], config: agentConfig };
     }
 
-    const llm = new ChatOpenAI({
-      model: "gpt-4o-mini",
+    const llm = new ChatAnthropic({
+      model: "claude-sonnet-4-20250514",
     });
 
     const storedWalletData = getWalletData(userId);
@@ -280,7 +280,7 @@ function validateEnvironment(): void {
   const missingVars: string[] = [];
 
   const requiredVars = [
-    "OPENAI_API_KEY",
+    "ANTHROPIC_API_KEY",
     "CDP_API_KEY_ID",
     "CDP_API_KEY_SECRET",
     "CDP_WALLET_SECRET",

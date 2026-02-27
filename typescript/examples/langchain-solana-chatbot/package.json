@@ -18,7 +18,7 @@
     "@coinbase/agentkit-langchain": "workspace:*",
     "@langchain/core": "^0.3.19",
     "@langchain/langgraph": "^0.2.21",
-    "@langchain/openai": "^0.3.14",
+    "@langchain/anthropic": "^0.3.14",
     "@solana/web3.js": "^1.98.0",
     "bs58": "^4.0.1",
     "dotenv": "^16.4.5",

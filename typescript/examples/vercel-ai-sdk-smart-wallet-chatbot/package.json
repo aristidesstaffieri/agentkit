@@ -14,7 +14,7 @@
     "format:check": "prettier -c .prettierrc --check \"**/*.{ts,js,cjs,json,md}\""
   },
   "dependencies": {
-    "@ai-sdk/openai": "^1.1.9",
+    "@ai-sdk/anthropic": "^1.1.9",
     "@coinbase/agentkit": "workspace:*",
     "@coinbase/agentkit-vercel-ai-sdk": "workspace:*",
     "ai": "^4.1.16",

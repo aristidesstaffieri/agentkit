@@ -1,7 +1,7 @@
 import { getLangChainTools } from "@coinbase/agentkit-langchain";
 import { MemorySaver } from "@langchain/langgraph";
 import { createReactAgent } from "@langchain/langgraph/prebuilt";
-import { ChatOpenAI } from "@langchain/openai";
+import { ChatAnthropic } from "@langchain/anthropic";
 import { prepareAgentkitAndWalletProvider } from "./prepare-agentkit";
 
 /**
@@ -12,7 +12,7 @@ import { prepareAgentkitAndWalletProvider } from "./prepare-agentkit";
  * Key Steps to Customize Your Agent:
  *
  * 1. Select your LLM:
- *    - Modify the `ChatOpenAI` instantiation to choose your preferred LLM
+ *    - Modify the `ChatAnthropic` instantiation to choose your preferred LLM
  *    - Configure model parameters like temperature and max tokens
  *
  * 2. Instantiate your Agent:
@@ -40,15 +40,15 @@ export async function createAgent(): Promise<ReturnType<typeof createReactAgent>
     return agent;
   }
 
-  if (!process.env.OPENAI_API_KEY) {
-    throw new Error("I need an OPENAI_API_KEY in your .env file to power my intelligence.");
+  if (!process.env.ANTHROPIC_API_KEY) {
+    throw new Error("I need an ANTHROPIC_API_KEY in your .env file to power my intelligence.");
   }
 
   const { agentkit, walletProvider } = await prepareAgentkitAndWalletProvider();
 
   try {
-    // Initialize LLM: https://platform.openai.com/docs/models#gpt-4o
-    const llm = new ChatOpenAI({ model: "gpt-4o-mini" });
+    // Initialize LLM
+    const llm = new ChatAnthropic({ model: "claude-sonnet-4-20250514" });
 
     const tools = await getLangChainTools(agentkit);
     const memory = new MemorySaver();

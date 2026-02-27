@@ -7,13 +7,13 @@ LangChain extension of AgentKit. Enables agentic workflows to interact with onch
 ### Prerequisites
 
 - [CDP API Key](https://portal.cdp.coinbase.com/access/api)
-- [OpenAI API Key](https://platform.openai.com/docs/quickstart#create-and-export-an-api-key)
+- [Anthropic API Key](https://console.anthropic.com/settings/keys)
 - Node.js 18 or higher
 
 ### Installation
 
 ```bash
-npm install @coinbase/agentkit-langchain @coinbase/agentkit @langchain @langchain/langgraph @langchain/openai
+npm install @coinbase/agentkit-langchain @coinbase/agentkit @langchain @langchain/langgraph @langchain/anthropic
 ```
 
 ### Environment Setup
@@ -21,7 +21,7 @@ npm install @coinbase/agentkit-langchain @coinbase/agentkit @langchain @langchai
 Set the following environment variables:
 
 ```bash
-export OPENAI_API_KEY=<your-openai-api-key>
+export ANTHROPIC_API_KEY=<your-anthropic-api-key>
 ```
 
 ## Usage
@@ -31,7 +31,7 @@ export OPENAI_API_KEY=<your-openai-api-key>
 ```typescript
 import { getLangChainTools } from "@coinbase/agentkit-langchain";
 import { createReactAgent } from "@langchain/langgraph/prebuilt";
-import { ChatOpenAI } from "@langchain/openai";
+import { ChatAnthropic } from "@langchain/anthropic";
 import { AgentKit } from "@coinbase/agentkit";
 
 const agentKit = await AgentKit.from({
@@ -41,8 +41,8 @@ const agentKit = await AgentKit.from({
 
 const tools = await getLangChainTools(agentKit);
 
-const llm = new ChatOpenAI({
-    model: "gpt-4o-mini",
+const llm = new ChatAnthropic({
+    model: "claude-sonnet-4-20250514",
 });
 
 const agent = createReactAgent({

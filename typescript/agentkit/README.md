@@ -13,7 +13,7 @@ AgentKit is a framework for easily enabling AI agents to take actions onchain. I
     - [Create an AgentKit instance](#create-an-agentkit-instance)
     - [Create an AgentKit instance with a specified wallet provider.](#create-an-agentkit-instance-with-a-specified-wallet-provider)
     - [Create an AgentKit instance with a specified action providers.](#create-an-agentkit-instance-with-a-specified-action-providers)
-    - [Use the agent's actions with a framework extension. For example, using LangChain + OpenAI.](#use-the-agents-actions-with-a-framework-extension-for-example-using-langchain--openai)
+    - [Use the agent's actions with a framework extension. For example, using LangChain + Anthropic.](#use-the-agents-actions-with-a-framework-extension-for-example-using-langchain--anthropic)
   - [Action Providers](#action-providers)
   - [Creating an Action Provider](#creating-an-action-provider)
     - [Adding Actions to your Action Provider](#adding-actions-to-your-action-provider)
@@ -138,26 +138,26 @@ const agentKit = await AgentKit.from({
 });
 ```
 
-### Use the agent's actions with a framework extension. For example, using LangChain + OpenAI.
+### Use the agent's actions with a framework extension. For example, using LangChain + Anthropic.
 
 _Prerequisites_:
 
-- [OpenAI API Key](https://help.openai.com/en/articles/4936850-where-do-i-find-my-openai-api-key)
-- Set `OPENAI_API_KEY` environment variable.
+- [Anthropic API Key](https://console.anthropic.com/settings/keys)
+- Set `ANTHROPIC_API_KEY` environment variable.
 
 ```bash
-npm install @langchain @langchain/langgraph @langchain/openai
+npm install @langchain @langchain/langgraph @langchain/anthropic
 ```
 
 ```typescript
 import { getLangChainTools } from "@coinbase/agentkit-langchain";
 import { createReactAgent } from "@langchain/langgraph/prebuilt";
-import { ChatOpenAI } from "@langchain/openai";
+import { ChatAnthropic } from "@langchain/anthropic";
 
 const tools = await getLangChainTools(agentKit);
 
-const llm = new ChatOpenAI({
-  model: "gpt-4o-mini",
+const llm = new ChatAnthropic({
+  model: "claude-sonnet-4-20250514",
 });
 
 const agent = createReactAgent({

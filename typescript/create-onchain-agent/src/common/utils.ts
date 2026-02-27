@@ -259,14 +259,16 @@ export async function handleNextSelection(
   const envLines = [
     // Start file with notes regarding .env var setup
     ...[
-      "Get keys from OpenAI Platform: https://platform.openai.com/api-keys",
+      "Get keys from Anthropic Console: https://console.anthropic.com/settings/keys",
       ...agentkitRouteConfig.env.topComments,
     ]
       .map(comment => `# ${comment}`)
       .join("\n"),
     // Continue with # Required section
     "\n\n# Required\n",
-    ...["OPENAI_API_KEY=", ...agentkitRouteConfig.env.required.map(line => `${line}=`)].join("\n"),
+    ...["ANTHROPIC_API_KEY=", ...agentkitRouteConfig.env.required.map(line => `${line}=`)].join(
+      "\n",
+    ),
     // Finish with # Optional section
     "\n\n# Optional\n",
     ...[

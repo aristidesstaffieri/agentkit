@@ -13,7 +13,7 @@ import { getLangChainTools } from "@coinbase/agentkit-langchain";
 import { HumanMessage } from "@langchain/core/messages";
 import { MemorySaver } from "@langchain/langgraph";
 import { createReactAgent } from "@langchain/langgraph/prebuilt";
-import { ChatOpenAI } from "@langchain/openai";
+import { ChatAnthropic } from "@langchain/anthropic";
 import * as dotenv from "dotenv";
 import * as fs from "fs";
 import * as readline from "readline";
@@ -31,7 +31,7 @@ dotenv.config();
 function validateEnvironment(): void {
   const missingVars: string[] = [];
 
-  const requiredVars = ["OPENAI_API_KEY", "CDP_API_KEY_ID", "CDP_API_KEY_SECRET"];
+  const requiredVars = ["ANTHROPIC_API_KEY", "CDP_API_KEY_ID", "CDP_API_KEY_SECRET"];
   requiredVars.forEach(varName => {
     if (!process.env[varName]) {
       missingVars.push(varName);
@@ -68,8 +68,8 @@ type WalletData = {
 async function initializeAgent() {
   try {
     // Initialize LLM
-    const llm = new ChatOpenAI({
-      model: "gpt-4o-mini",
+    const llm = new ChatAnthropic({
+      model: "claude-sonnet-4-20250514",
     });
 
     const networkId = process.env.NETWORK_ID || "base-sepolia";

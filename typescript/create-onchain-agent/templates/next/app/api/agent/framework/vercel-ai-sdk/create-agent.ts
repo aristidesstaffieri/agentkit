@@ -1,4 +1,4 @@
-import { openai } from "@ai-sdk/openai";
+import { anthropic } from "@ai-sdk/anthropic";
 import { getVercelAITools } from "@coinbase/agentkit-vercel-ai-sdk";
 import { prepareAgentkitAndWalletProvider } from "./prepare-agentkit";
 
@@ -10,7 +10,7 @@ import { prepareAgentkitAndWalletProvider } from "./prepare-agentkit";
  * Key Steps to Customize Your Agent:
  *
  * 1. Select your LLM:
- *    - Modify the `openai` instantiation to choose your preferred LLM
+ *    - Modify the `anthropic` instantiation to choose your preferred LLM
  *    - Configure model parameters like temperature and max tokens
  *
  * 2. Instantiate your Agent:
@@ -22,7 +22,7 @@ import { prepareAgentkitAndWalletProvider } from "./prepare-agentkit";
 type Agent = {
   tools: ReturnType<typeof getVercelAITools>;
   system: string;
-  model: ReturnType<typeof openai>;
+  model: ReturnType<typeof anthropic>;
   maxSteps?: number;
 };
 let agent: Agent;
@@ -44,15 +44,15 @@ export async function createAgent(): Promise<Agent> {
     return agent;
   }
 
-  if (!process.env.OPENAI_API_KEY) {
-    throw new Error("I need an OPENAI_API_KEY in your .env file to power my intelligence.");
+  if (!process.env.ANTHROPIC_API_KEY) {
+    throw new Error("I need an ANTHROPIC_API_KEY in your .env file to power my intelligence.");
   }
 
   const { agentkit, walletProvider } = await prepareAgentkitAndWalletProvider();
 
   try {
-    // Initialize LLM: https://platform.openai.com/docs/models#gpt-4o
-    const model = openai("gpt-4o-mini");
+    // Initialize LLM
+    const model = anthropic("claude-sonnet-4-20250514");
 
     // Initialize Agent
     const canUseFaucet = walletProvider.getNetwork().networkId == "base-sepolia";

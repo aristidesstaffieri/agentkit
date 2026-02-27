@@ -7,7 +7,7 @@ import {
   CdpSmartWalletProvider,
 } from "@coinbase/agentkit";
 import { getVercelAITools } from "@coinbase/agentkit-vercel-ai-sdk";
-import { openai } from "@ai-sdk/openai";
+import { anthropic } from "@ai-sdk/anthropic";
 import { generateId, Message, streamText, ToolSet } from "ai";
 import * as dotenv from "dotenv";
 import * as readline from "readline";
@@ -32,7 +32,7 @@ function validateEnvironment(): void {
   const missingVars: string[] = [];
 
   // Check required variables
-  const requiredVars = ["OPENAI_API_KEY", "CDP_API_KEY_ID", "CDP_API_KEY_SECRET"];
+  const requiredVars = ["ANTHROPIC_API_KEY", "CDP_API_KEY_ID", "CDP_API_KEY_SECRET"];
   requiredVars.forEach(varName => {
     if (!process.env[varName]) {
       missingVars.push(varName);
@@ -165,7 +165,7 @@ async function runChatMode(tools: ToolSet) {
       messages.push({ id: generateId(), role: "user", content: userInput });
 
       const stream = streamText({
-        model: openai("gpt-4o-mini"),
+        model: anthropic("claude-sonnet-4-20250514"),
         messages,
         tools,
         system,
@@ -209,7 +209,7 @@ async function runAutonomousMode(tools: ToolSet, interval = 10) {
       messages.push({ id: generateId(), role: "user", content: thought });
 
       const stream = streamText({
-        model: openai("gpt-4o-mini"),
+        model: anthropic("claude-sonnet-4-20250514"),
         messages,
         tools,
         system,

@@ -7,7 +7,7 @@ This package is an extension used to easily plug [AgentKit](https://docs.cdp.coi
 For a single command to install all necessary dependencies, run:
 
 ```bash
-npm install @coinbase/agentkit-vercel-ai-sdk @coinbase/agentkit ai @ai-sdk/openai
+npm install @coinbase/agentkit-vercel-ai-sdk @coinbase/agentkit ai @ai-sdk/anthropic
 ```
 
 To break it down, this package is:
@@ -22,10 +22,10 @@ This package is used alongside AgentKit and AI SDK, so these will need to be ins
 npm install @coinbase/agentkit ai
 ```
 
-Finally, install the model provider you want to use. For example, to use OpenAI, install the `@ai-sdk/openai` package. See [here](https://sdk.vercel.ai/docs/foundations/providers-and-models#ai-sdk-providers) for a list of supported model providers.
+Finally, install the model provider you want to use. For example, to use Anthropic, install the `@ai-sdk/anthropic` package. See [here](https://sdk.vercel.ai/docs/foundations/providers-and-models#ai-sdk-providers) for a list of supported model providers.
 
 ```bash
-npm install @ai-sdk/openai
+npm install @ai-sdk/anthropic
 ```
 
 ## Usage
@@ -40,7 +40,7 @@ Here's a snippet of code that shows how to use the `getVercelAITools` function t
 import { getVercelAITools } from "@coinbase/agentkit-vercel-ai-sdk";
 import { AgentKit } from "@coinbase/agentkit";
 import { generateText } from "ai";
-import { openai } from "@ai-sdk/openai";
+import { anthropic } from "@ai-sdk/anthropic";
 
 // Get your Coinbase Developer Platform API key from the Portal: https://portal.cdp.coinbase.com/
 // Or, check out one of the other supported wallet providers: https://github.com/coinbase/agentkit/tree/main/typescript/agentkit
@@ -54,7 +54,7 @@ const tools = await getVercelAITools(agentKit);
 // There are multiple methods to generate text with AI SDK.
 // See here for more information: https://sdk.vercel.ai/docs/ai-sdk-core/generating-text
 const { text } = await generateText({
-  model: openai("gpt-4o-mini"), // Make sure to have OPENAI_API_KEY set in your environment variables
+  model: anthropic("claude-sonnet-4-20250514"), // Make sure to have ANTHROPIC_API_KEY set in your environment variables
   system: "You are an onchain AI assistant with access to a wallet.",
   prompt: "Print wallet details",
   tools,

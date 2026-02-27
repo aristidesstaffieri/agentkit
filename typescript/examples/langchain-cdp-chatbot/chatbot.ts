@@ -15,7 +15,7 @@ import { getLangChainTools } from "@coinbase/agentkit-langchain";
 import { HumanMessage } from "@langchain/core/messages";
 import { MemorySaver } from "@langchain/langgraph";
 import { createReactAgent } from "@langchain/langgraph/prebuilt";
-import { ChatOpenAI } from "@langchain/openai";
+import { ChatAnthropic } from "@langchain/anthropic";
 import * as dotenv from "dotenv";
 import * as readline from "readline";
 
@@ -32,7 +32,7 @@ function validateEnvironment(): void {
 
   // Check required variables
   const requiredVars = [
-    "OPENAI_API_KEY",
+    "ANTHROPIC_API_KEY",
     "CDP_API_KEY_ID",
     "CDP_API_KEY_SECRET",
     "CDP_WALLET_SECRET",
@@ -93,8 +93,8 @@ function isSolanaWalletProvider(
 async function initializeAgent() {
   try {
     // Initialize LLM
-    const llm = new ChatOpenAI({
-      model: "gpt-4o-mini",
+    const llm = new ChatAnthropic({
+      model: "claude-sonnet-4-20250514",
     });
 
     // Configure CDP Wallet Provider

@@ -31,13 +31,13 @@ This will automatically install and use the latest version of Node.
 
 You'll need the following API keys:
 - [CDP API Key](https://portal.cdp.coinbase.com/access/api)
-- [OpenAI API Key](https://platform.openai.com/docs/quickstart#create-and-export-an-api-key)
+- [Anthropic API Key](https://console.anthropic.com/settings/keys)
 
 Once you have them, rename the `.env-local` file to `.env` and make sure you set the API keys to their corresponding environment variables:
 
 - "CDP_API_KEY_ID"
 - "CDP_API_KEY_SECRET"
-- "OPENAI_API_KEY"
+- "ANTHROPIC_API_KEY"
 
 ## Running the example
 

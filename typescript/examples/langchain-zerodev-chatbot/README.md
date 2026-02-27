@@ -41,7 +41,7 @@ You'll need the following API keys:
 
 - [ZeroDev Project ID](https://dashboard.zerodev.app/) -- create a project and copy the project ID, as described [here](https://docs.zerodev.app/sdk/getting-started/tutorial).
   - Make sure to create a "gas policy" if you want your agent to send gasless transactions.
-- [OpenAI API Key](https://platform.openai.com/api-keys) - For the LLM
+- [Anthropic API Key](https://console.anthropic.com/settings/keys) - For the LLM
 
 You can run the example with any signer including CDP, Privy, and Viem (local keys).  For example, if you want to run with CDP as a signer, then you also need:
 
@@ -49,7 +49,7 @@ You can run the example with any signer including CDP, Privy, and Viem (local ke
 
 Once you have them, rename the `.env-local` file to `.env` and make sure you set the API keys to their corresponding environment variables:
 
-- "OPENAI_API_KEY"
+- "ANTHROPIC_API_KEY"
 - "CDP_API_KEY_ID"
 - "CDP_API_KEY_SECRET"
 - "ZERODEV_PROJECT_ID"

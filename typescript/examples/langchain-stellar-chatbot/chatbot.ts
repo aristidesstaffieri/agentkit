@@ -10,7 +10,7 @@ import { getLangChainTools } from "@coinbase/agentkit-langchain";
 import { HumanMessage } from "@langchain/core/messages";
 import { MemorySaver } from "@langchain/langgraph";
 import { createReactAgent } from "@langchain/langgraph/prebuilt";
-import { ChatOpenAI } from "@langchain/openai";
+import { ChatAnthropic } from "@langchain/anthropic";
 import { Keypair } from "@stellar/stellar-sdk";
 import * as dotenv from "dotenv";
 import * as readline from "readline";
@@ -28,7 +28,7 @@ function validateEnvironment(): void {
   const missingVars: string[] = [];
 
   // Check required variables
-  const requiredVars = ["OPENAI_API_KEY"];
+  const requiredVars = ["ANTHROPIC_API_KEY"];
   requiredVars.forEach(varName => {
     if (!process.env[varName]) {
       missingVars.push(varName);
@@ -63,8 +63,8 @@ validateEnvironment();
 async function initializeAgent() {
   try {
     // Initialize LLM
-    const llm = new ChatOpenAI({
-      model: "gpt-4o-mini",
+    const llm = new ChatAnthropic({
+      model: "claude-sonnet-4-20250514",
     });
 
     // Configure Stellar Keypair Wallet Provider

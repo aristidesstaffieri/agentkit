@@ -28,11 +28,11 @@ This will automatically install and use the latest version of Node.
 ### API Keys
 
 You'll need the following API keys:
-- [OpenAI API Key](https://platform.openai.com/docs/quickstart#create-and-export-an-api-key)
+- [Anthropic API Key](https://console.anthropic.com/settings/keys)
 
 Once you have them, rename the `.env-local` file to `.env` and make sure you set the API keys to their corresponding environment variables:
 
-- "OPENAI_API_KEY" **(required)**
+- "ANTHROPIC_API_KEY" **(required)**
 - "STELLAR_SECRET_KEY" *(optional)*
 - "STELLAR_HORIZON_URL" *(optional)*
 - "NETWORK_ID" *(optional)*
